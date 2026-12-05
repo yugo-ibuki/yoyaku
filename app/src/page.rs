@@ -41,7 +41,16 @@ async fn render_home(cx: &Cx, index: &ArticleIndex, config: &SiteConfig) -> Resu
                 <link rel="stylesheet" href="/assets/style.css?v=2">
                 topcoat::runtime::script()
             </head>
-            <body onkeydown="if (event.key === 'Escape') { document.querySelector('.article-dialog:target .dialog-close')?.click(); }">
+            <body onkeydown="
+                if (event.key === 'Escape') {
+                    const close = document.querySelector('.article-dialog:target .dialog-close');
+                    if (close) {
+                        const card = document.querySelector('.article-card[href=\"' + location.hash + '\"]');
+                        close.click();
+                        card?.focus();
+                    }
+                }
+            ">
                 signal keyword = String::new();
                 signal genre = String::new();
                 signal technology = String::new();
