@@ -15,9 +15,9 @@ URL、要約、ジャンル、技術、日付、読了時間をGitで管理し�
 - Rust CLI: 記事JSONの検証、OGP取得、配信用索引の生成
 - GitHub Actions: pull requestと主要ブランチのCI、`release`ブランチからのCloudflareデプロイ
 
-Hono、Vite、TypeScript、手書きのブラウザJavaScriptは使用しません。WorkerはRustからWebAssemblyへコンパイルし、Cloudflare公式の[`workers-rs`](https://developers.cloudflare.com/workers/languages/rust/)で実行します。TopcoatのHTTPアプリとCloudflareアダプターを分離しているため、別のRustホストへ移す場合は`app/src/cloudflare.rs`だけを置き換えられます。
+Hono、Vite、TypeScriptは使用しません。WorkerはRustからWebAssemblyへコンパイルし、Cloudflare公式の[`workers-rs`](https://developers.cloudflare.com/workers/languages/rust/)で実行します。TopcoatのHTTPアプリとCloudflareアダプターを分離しているため、別のRustホストへ移す場合は`app/src/cloudflare.rs`だけを置き換えられます。
 
-Topcoat Runtime 0.5は実験的な機能です。検索条件はブラウザのsignalへ保持し、変更時にRustのShardが結果領域だけをサーバーレンダリングします。ブラウザへ配信するJavaScriptはCargo.lockで固定したTopcoat Runtime本体だけです。
+Topcoat Runtime 0.5は実験的な機能です。検索条件はブラウザのsignalへ保持し、変更時にRustのShardが結果領域だけをサーバーレンダリングします。JavaScriptの外部ファイルはCargo.lockで固定したTopcoat Runtime本体だけです。要約モーダルをEscキーで閉じる処理には、HTMLの`onkeydown`属性に短いJavaScriptを記述しています。
 
 ## 必要な環境
 
@@ -74,7 +74,7 @@ npm run generate:data
 
 キーワード、ジャンル、使用技術、掲載元、作成日の範囲、読了時間をANDで組み合わせます。キーワードはタイトル、全要約、掲載元、ジャンル、技術を対象にし、更新日、作成日、タイトルで並び替えられます。条件変更のたびにTopcoat RuntimeがShardへ問い合わせ、Rust側の同じ検索実装で一覧を差し替えます。
 
-カード全体でURLフラグメントのモーダルを開きます。ページ遷移や追加のJavaScriptはなく、元記事へ移動するのはモーダル内の「元記事を開く」リンクだけです。
+カード全体でURLフラグメントのモーダルを開き、×ボタン、背景クリック、Escキーで閉じます。Escキーは開いているモーダルの既存の閉じるリンクを呼び出します。元記事へ移動するのはモーダル内の「元記事を開く」リンクだけです。
 
 サイト名は[app/src/config.rs](./app/src/config.rs)で変更します。GitHubリンクは環境変数`YOYAKU_REPOSITORY_URL`から読み込みます。Rust CLIでOGPを取得するときも、同じ環境変数がUser-Agentへ使われます。
 
