@@ -1,0 +1,35 @@
+{
+  "id": "tanstack-oracles",
+  "url": "https://azukiazusa.dev/blog/tanstack-oracles",
+  "title": "独立モデルとミューテーション検証で仕様を守る TanStack Oracles 入門",
+  "source": "azukiazusaのテックブログ2",
+  "genre": "テスト",
+  "technologies": [
+    "TanStack Oracles",
+    "TypeScript",
+    "Vitest",
+    "fast-check"
+  ],
+  "reading_minutes": 51,
+  "created_at": "2026-12-05",
+  "updated_at": "2026-12-05",
+  "summary": [
+    "TanStack Oracles は仕様を law として定義し、同じ操作履歴を独立モデルと本番実装に適用して、ステップごとの結果を比較する検証フレームワークです。",
+    "独立モデルは本番のヘルパーや比較ロジックを共有せず、単純な処理で期待値を計算します。不一致があれば、本番実装・モデル・仕様のどこに問題があるかを調べます。",
+    "oracleProperty の law・histories・model・driver・check は、仕様・操作履歴・期待値・観測・合否判定を分けます。driver は observe に結果を記録し、違反を返すのは check だけです。",
+    "記事では Vitest と fast-check を使い、未完了タスクの上位3件を優先度降順・同順位では ID 昇順で返すキャッシュ実装を、全件から再計算するモデルと比較します。",
+    "constructed histories で手書き操作とランダム操作を組み合わせ、境界条件を必ず踏む履歴を作れます。states と reached で到達を確認し、宣言した状態に到達しなければ失敗します。",
+    "calibration は正常な観測トレースを corrupt で改ざんし、指定した law で誤答を拒否できるかを確かめます。",
+    "固定シード・ランダムシード・固定履歴・決定性のテストが自動登録されます。決定性テストでは同じ履歴を2回実行し、観測結果が一致するかを確認します。",
+    "記事の故障例は Shrinking により、タスク追加直後に削除する2操作まで縮小されます。違反した law・差分・Replay コマンドから失敗を再現できます。",
+    "oracle-gaps は owns に指定した本番ソースのコピーに変異を入れ、検証の抜け漏れを調べます。例外で落ちただけでは検出成功とせず、crashed というギャップに数えます。",
+    "例外は driver で観測して check で違反とし、work: { ratio: 1.0 } で式の評価回数の増加も検査します。記事の例では55変異中38検出・17ギャップから、49検出・6ギャップへ改善しました。",
+    "同梱の Agent Skills は、調査、law の提案、開発者の判断を経てオラクルを作成・改善する流れを支援します。何を仕様として採用するかは人間が判断します。",
+    "記事は2026年12月4日時点の @tanstack/oracles 0.0.1 の early preview に基づいており、今後 API が変更される可能性があります。"
+  ],
+  "ogp": {
+    "image_url": "https://ogp.azukiazusa.dev/blog/ogp/tanstack-oracles.png",
+    "title": "独立モデルとミューテーション検証で仕様を守る TanStack Oracles 入門",
+    "description": "AI コーディングエージェント時代の検証課題に対し、TanStack Oracles は仕様を law として定義し、独立した単純モデルと実実装を同じ操作履歴で突き合わせます。この記事では @tanstack/oracles の設計思想と、Vitest 上での oracleProperty・calibration・oracle-gaps CLI の実践例を紹介します。"
+  }
+}
