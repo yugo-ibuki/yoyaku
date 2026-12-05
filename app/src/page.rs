@@ -27,6 +27,8 @@ pub async fn home(cx: &Cx) -> Result {
 
 async fn render_home(cx: &Cx, index: &ArticleIndex, config: &SiteConfig) -> Result {
     let total = index.articles.len();
+    // Topcoat skips the body root when attaching runtime handlers; the native key handler
+    // reuses the fragment close link, including when opening a direct link.
     view! {
         cx =>
         <!DOCTYPE html>
@@ -39,7 +41,7 @@ async fn render_home(cx: &Cx, index: &ArticleIndex, config: &SiteConfig) -> Resu
                 <link rel="stylesheet" href="/assets/style.css?v=2">
                 topcoat::runtime::script()
             </head>
-            <body>
+            <body onkeydown="if (event.key === 'Escape') { document.querySelector('.article-dialog:target .dialog-close')?.click(); }">
                 signal keyword = String::new();
                 signal genre = String::new();
                 signal technology = String::new();
