@@ -1,6 +1,37 @@
 {
-  "generated_at": "2026-12-05T00:00:00Z",
+  "generated_at": "2026-12-08T00:00:00Z",
   "articles": [
+    {
+      "id": "ai-memory-git-repository-work-logs",
+      "url": "https://zenn.dev/genda_jp/articles/c216b2e632f38d",
+      "title": "AIの記憶をリポジトリに残す仕組み：会話が途切れても作業を続けるための記録とコミット",
+      "source": "Zenn",
+      "genre": "AI開発",
+      "technologies": [
+        "Git",
+        "Claude Code",
+        "AIエージェント"
+      ],
+      "reading_minutes": 13,
+      "created_at": "2026-12-08",
+      "updated_at": "2026-12-08",
+      "summary": [
+        "会話の終了、長い会話の要約への置き換え、ツールやアカウントの切り替えによって、AIは以前の判断理由や細部を失うことがあります。筆者は、作業に必要な記憶を会話の外にあるGitリポジトリへ残しています。",
+        "docs/work-logs/には、作業の背景、検討した案、採用・見送りの理由、成果、次にすることを記録します。特に見送った案と理由を残すことで、別の会話でも同じ提案や検討を繰り返しにくくなります。",
+        "CHANGELOG.mdには、指示書やナレッジを変更した理由ときっかけを日付ごとにまとめます。作業ログで再開地点を、変更履歴で判断の経緯を、コミットで正確な差分を確認するという役割分担です。",
+        "作業途中でも小さな区切りでコミットし、人が直接編集した部分とAIの修正を別々に記録します。筆者はこの方法で編集者の違いを追跡し、誤って削除された指示書174行もGit履歴から復元しました。",
+        "会話をまたぐ作業にはdocs/HANDOFF.mdを用意し、現在の状態、実行ルール、再開用の依頼文、停止時刻、人の判断待ち事項を書きます。セッションに結びついた定期実行は、新しいセッションでは作り直す必要があります。",
+        "ハッカソン作品Kokoroeでは、Claude Codeによる見直しを15分おきに回しました。四つの観点を順番に確認し、本番環境での実行は費用を考えて1時間に1回までとし、費用上限と大きな変更を人に委ねるルールも引き継ぎました。",
+        "夜間の見直しでは三つの不具合を発見しました。一方、テスト二つが失敗していてもコミットが進む問題も起きたため、テスト失敗時に処理を止めるよう修正し、その経緯を記録しました。",
+        "作業終了を示す言葉を合図に、記録の作成、変更履歴と業務手順の改善記録の更新、コミット、pushを行うスキルを筆者は運用しています。記録はAIが書き、人が内容を確かめ、会話履歴がなくても再開できる具体性を保ちます。",
+        "メモリー機能には、回答の好みなど短く毎回反映したい情報を残します。量が多く正確さが必要なルール、決定理由、数字と出典はリポジトリに置き、あとから原資料として確認できるようにします。",
+        "記録を通常のテキストファイルにすることで、モデル、ツール、アカウントが変わっても読み直せます。作業のたびに記録を蓄積し、次のAIが前回の到達点と残りの作業を確認して続けられる状態を作ることが結論です。"
+      ],
+      "ogp": {
+        "image_url": "https://res.cloudinary.com/zenn/image/upload/s--IrC0l52L--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI%25E3%2581%25AE%25E8%25A8%2598%25E6%2586%25B6%25E3%2582%2592%25E3%2583%25AA%25E3%2583%259D%25E3%2582%25B8%25E3%2583%2588%25E3%2583%25AA%25E3%2581%25AB%25E6%25AE%258B%25E3%2581%2599%25E4%25BB%2595%25E7%25B5%2584%25E3%2581%25BF%25EF%25BC%259A%25E4%25BC%259A%25E8%25A9%25B1%25E3%2581%258C%25E9%2580%2594%25E5%2588%2587%25E3%2582%258C%25E3%2581%25A6%25E3%2582%2582%25E4%25BD%259C%25E6%25A5%25AD%25E3%2582%2592%25E7%25B6%259A%25E3%2581%2591%25E3%2582%258B%25E3%2581%259F%25E3%2582%2581%25E3%2581%25AE%25E8%25A8%2598%25E9%258C%25B2%25E3%2581%25A8%25E3%2582%25B3%25E3%2583%259F%25E3%2583%2583%25E3%2583%2588%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:ikenyal%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzNiM2M1MjhkNjguanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:GENDA%2Cx_220%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2I5MzI2NGQ4NzcuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+        "title": "AIの記憶をリポジトリに残す仕組み：会話が途切れても作業を続けるための記録とコミット"
+      }
+    },
     {
       "id": "tanstack-oracles",
       "url": "https://azukiazusa.dev/blog/tanstack-oracles",
@@ -1103,6 +1134,7 @@
       "GLM-5.2",
       "GPT-5.6",
       "Gemini Spark",
+      "Git",
       "GitHub Actions",
       "Go",
       "Grok Bot",
